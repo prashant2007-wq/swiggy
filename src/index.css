@@ -1,0 +1,197 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  color-scheme: light dark;
+  --sp-orange: #FC8019;
+  --sp-orange-light: #FF9A3D;
+  --sp-charcoal: #282C3F;
+  --sp-grey: #686B78;
+  --sp-bg: #F8F8FB;
+  --sp-surface: #FFFFFF;
+  --sp-cream: #FFF3E8;
+  --sp-success: #60B246;
+  --sp-rating: #48C479;
+
+  --glass-bg: rgba(255, 255, 255, 0.58);
+  --glass-bg-strong: rgba(255, 255, 255, 0.78);
+  --glass-border: rgba(255, 255, 255, 0.65);
+  --glass-shadow: 0 12px 36px -8px rgba(40, 44, 63, 0.10), 0 2px 8px rgba(40, 44, 63, 0.04);
+  --glass-inner: inset 0 1px 0 0 rgba(255, 255, 255, 0.8);
+
+  accent-color: #FC8019;
+  scrollbar-color: rgba(104, 107, 120, 0.4) transparent;
+}
+
+.dark {
+  color-scheme: dark;
+  --sp-bg: #161822;
+  --sp-surface: #222533;
+  --sp-charcoal: #F3F4F8;
+  --sp-grey: #A0A4B8;
+  --sp-cream: rgba(252, 128, 25, 0.14);
+
+  --glass-bg: rgba(40, 44, 63, 0.58);
+  --glass-bg-strong: rgba(34, 37, 51, 0.82);
+  --glass-border: rgba(255, 255, 255, 0.12);
+  --glass-shadow: 0 16px 40px -10px rgba(0, 0, 0, 0.45), 0 2px 10px rgba(0, 0, 0, 0.25);
+  --glass-inner: inset 0 1px 0 0 rgba(255, 255, 255, 0.12);
+}
+
+@layer base {
+  html {
+    font-family: 'Figtree', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background-color: var(--sp-bg);
+    color: var(--sp-charcoal);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4 {
+    letter-spacing: -0.02em;
+  }
+
+  button:not(:disabled),
+  a[href] {
+    cursor: pointer;
+  }
+}
+
+/* Native <dialog> modal scroll-lock & backdrop */
+dialog:modal {
+  overscroll-behavior: contain;
+  margin: auto;
+  border: none;
+  background: transparent;
+  padding: 0;
+  max-width: min(94vw, 600px);
+  width: 100%;
+  overflow: visible;
+}
+
+dialog::backdrop {
+  background: rgba(20, 22, 34, 0.45);
+  backdrop-filter: blur(6px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Glassmorphism Utilities */
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow), var(--glass-inner);
+}
+
+.glass-panel-strong {
+  background: var(--glass-bg-strong);
+  backdrop-filter: blur(22px) saturate(180%);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow), var(--glass-inner);
+}
+
+.swiggy-gradient {
+  background: linear-gradient(135deg, #FC8019 0%, #FF9A3D 100%);
+}
+
+.swiggy-text-gradient {
+  background: linear-gradient(135deg, #FC8019 0%, #FF9A3D 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Ambient Drifting Blobs */
+@keyframes blob-drift-1 {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  33% {
+    transform: translate3d(40px, -30px, 0) scale(1.08);
+  }
+  66% {
+    transform: translate3d(-25px, 35px, 0) scale(0.95);
+  }
+}
+
+@keyframes blob-drift-2 {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  33% {
+    transform: translate3d(-45px, 25px, 0) scale(1.06);
+  }
+  66% {
+    transform: translate3d(30px, -40px, 0) scale(0.94);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes shine-sweep {
+  0% {
+    transform: translateX(-120%) skewX(-20deg);
+  }
+  100% {
+    transform: translateX(220%) skewX(-20deg);
+  }
+}
+
+.animate-blob-1 {
+  animation: blob-drift-1 24s ease-in-out infinite;
+}
+
+.animate-blob-2 {
+  animation: blob-drift-2 28s ease-in-out infinite;
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(90deg, rgba(147, 149, 159, 0.12) 25%, rgba(147, 149, 159, 0.24) 50%, rgba(147, 149, 159, 0.12) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.6s infinite linear;
+}
+
+.shine-sweep {
+  animation: shine-sweep 2.2s ease-in-out infinite;
+}
+
+/* Hide scrollbars cleanly for horizontal carousels */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Faint film grain */
+.bg-grain {
+  background-image: radial-gradient(rgba(40, 44, 63, 0.04) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+.dark .bg-grain {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-blob-1,
+  .animate-blob-2,
+  .skeleton-shimmer,
+  .shine-sweep {
+    animation: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
